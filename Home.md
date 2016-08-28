@@ -44,3 +44,28 @@ Tiny stack provides two API's
 
 `	memcpy(data_ptr,&data,sizeof(int)); `
 
+## Retrieving object from Stack.
+
+### Method 1
+
+`	int data; `
+
+`	tinyStackPop(&test_stack,(uint8_t*)&data,sizeof(int)); `
+
+### Method 2
+
+`	uint8_t *data_ptr;uint16_t length; `
+
+`	int data; `
+
+`	// Get the buffer present at the top of the stack. `
+
+`	data_ptr = tinyStackGetTopBuffer(&test_stack,&length); `
+
+`	// Copy the data. `
+
+`	memcpy(&data,data_ptr,sizeof(int)); `
+
+`	// Give the buffer to stack. `
+
+`	tinyStackGiveBuffer(&test_stack); `
